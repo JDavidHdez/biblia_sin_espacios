@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Biblia Reina Valera 1960</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=IM+Fell+English:ital@0;1&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="pergamino">
+  <div class="borde-top"></div>
+  <div class="borde-bottom"></div>
+  <div class="borde-left"></div>
+  <div class="borde-right"></div>
+  <div id="marco"></div>
+
+  <!-- Esquinas ornamentales -->
+  <div class="esquina tl">
+    <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+      <path d="M2 2 L14 2 Q16 2 16 4 L16 6 Q16 4 14 4 L4 4 L4 14 Q4 16 2 16 L2 14 Q4 14 4 12 L4 4 Z" fill="#7a5028" opacity="0.8"/>
+      <circle cx="2" cy="2" r="1.5" fill="#7a5028" opacity="0.8"/>
+      <path d="M8 2 L8 8 L2 8" stroke="#7a5028" stroke-width="0.5" fill="none" opacity="0.5"/>
+    </svg>
+  </div>
+  <div class="esquina tr">
+    <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+      <path d="M2 2 L14 2 Q16 2 16 4 L16 6 Q16 4 14 4 L4 4 L4 14 Q4 16 2 16 L2 14 Q4 14 4 12 L4 4 Z" fill="#7a5028" opacity="0.8"/>
+      <circle cx="2" cy="2" r="1.5" fill="#7a5028" opacity="0.8"/>
+      <path d="M8 2 L8 8 L2 8" stroke="#7a5028" stroke-width="0.5" fill="none" opacity="0.5"/>
+    </svg>
+  </div>
+  <div class="esquina bl">
+    <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+      <path d="M2 2 L14 2 Q16 2 16 4 L16 6 Q16 4 14 4 L4 4 L4 14 Q4 16 2 16 L2 14 Q4 14 4 12 L4 4 Z" fill="#7a5028" opacity="0.8"/>
+      <circle cx="2" cy="2" r="1.5" fill="#7a5028" opacity="0.8"/>
+      <path d="M8 2 L8 8 L2 8" stroke="#7a5028" stroke-width="0.5" fill="none" opacity="0.5"/>
+    </svg>
+  </div>
+  <div class="esquina br">
+    <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+      <path d="M2 2 L14 2 Q16 2 16 4 L16 6 Q16 4 14 4 L4 4 L4 14 Q4 16 2 16 L2 14 Q4 14 4 12 L4 4 Z" fill="#7a5028" opacity="0.8"/>
+      <circle cx="2" cy="2" r="1.5" fill="#7a5028" opacity="0.8"/>
+      <path d="M8 2 L8 8 L2 8" stroke="#7a5028" stroke-width="0.5" fill="none" opacity="0.5"/>
+    </svg>
+  </div>
+
+  <div id="contenido">
+    <div id="titulo-libro">La Santa Biblia</div>
+    <div id="separador">✦ ✦ ✦</div>
+    <div class="linea-deco"></div>
+    <div id="texto-biblia">
+      <div id="cargando" style="font-style:italic; color:#6b4422; text-align:center; padding:60px 20px;">
+        Selecciona un libro del menú <span style="font-size:1.3em">✦</span><br>
+        <span style="font-size:0.85em; opacity:0.7;">Reina Valera 1960</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Overlay -->
+<div id="overlay" onclick="cerrarMenu()"></div>
+
+<!-- Botón flotante -->
+<button id="btn-menu" onclick="toggleMenu()" title="Menú">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M12 1L15.09 7.26L22 8.27L17 13.14L18.18 20.02L12 16.77L5.82 20.02L7 13.14L2 8.27L8.91 7.26L12 1Z"/>
+  </svg>
+</button>
+
+<!-- Panel de menú -->
+<div id="panel-menu">
+  <div class="panel-titulo">✦ &nbsp; Configuración &nbsp; ✦</div>
+
+  <div class="panel-seccion">
+    <div class="panel-titulo" style="font-size:10px; margin-bottom:8px;">Tamaño de letra</div>
+    <div class="size-controls">
+      <button class="size-btn" onclick="cambiarTamano(-1)">−</button>
+      <span id="size-display">18 pt</span>
+      <button class="size-btn" onclick="cambiarTamano(1)">+</button>
+    </div>
+  </div>
+
+  <div class="panel-seccion">
+    <div class="panel-titulo" style="font-size:10px; margin-bottom:8px;">Versión de la Biblia</div>
+    <select id="select-version" onchange="cambiarVersion(this.value)">
+      <option value="rv1960">Reina Valera 1960</option>
+    </select>
+  </div>
+
+  <div class="panel-seccion" style="margin-bottom:4px;">
+    <div class="panel-titulo" style="font-size:10px; margin-bottom:8px;">Buscar libro</div>
+    <input type="text" id="buscar-libro" placeholder="Escribe el nombre..." oninput="filtrarLibros(this.value)">
+    <div id="lista-libros"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

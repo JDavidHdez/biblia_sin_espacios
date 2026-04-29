@@ -1,0 +1,415 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --papiro: #c8a96e;
+  --papiro-oscuro: #9e7a3c;
+  --papiro-sombra: #7a5c28;
+  --tinta: #2c1a08;
+  --tinta-vieja: #4a2e0e;
+  --tinta-desvane: #6b4422;
+  --pergamino: #d4b483;
+  --borde-ornamento: #7a5028;
+  --font-size: 18px;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background-color: #3d2206;
+  font-family: 'IM Fell English', Georgia, serif;
+  color: var(--tinta);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Textura de madera oscura para el fondo */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(0,0,0,0.08) 2px, rgba(0,0,0,0.08) 3px),
+    repeating-linear-gradient(0deg, transparent, transparent 8px, rgba(0,0,0,0.04) 8px, rgba(0,0,0,0.04) 9px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* El pergamino/papiro principal */
+#pergamino {
+  position: fixed;
+  inset: 0;
+  background-color: var(--papiro);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Textura del papiro con fibras */
+#pergamino::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(
+      92deg,
+      transparent,
+      transparent 6px,
+      rgba(120, 80, 20, 0.12) 6px,
+      rgba(120, 80, 20, 0.12) 7px
+    ),
+    repeating-linear-gradient(
+      2deg,
+      transparent,
+      transparent 12px,
+      rgba(100, 60, 10, 0.08) 12px,
+      rgba(100, 60, 10, 0.08) 13px
+    ),
+    repeating-linear-gradient(
+      88deg,
+      transparent,
+      transparent 24px,
+      rgba(80, 50, 10, 0.06) 24px,
+      rgba(80, 50, 10, 0.06) 26px
+    );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Manchas de envejecimiento */
+#pergamino::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 200px 150px at 15% 20%, rgba(90, 55, 10, 0.18) 0%, transparent 70%),
+    radial-gradient(ellipse 300px 200px at 85% 75%, rgba(70, 40, 8, 0.15) 0%, transparent 70%),
+    radial-gradient(ellipse 150px 100px at 50% 5%, rgba(110, 70, 15, 0.22) 0%, transparent 70%),
+    radial-gradient(ellipse 100px 80px at 90% 10%, rgba(80, 50, 10, 0.2) 0%, transparent 70%),
+    radial-gradient(ellipse 120px 90px at 5% 90%, rgba(100, 60, 12, 0.25) 0%, transparent 70%),
+    radial-gradient(ellipse 80px 60px at 70% 95%, rgba(85, 52, 11, 0.18) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Bordes desgastados */
+.borde-top, .borde-bottom, .borde-left, .borde-right {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+}
+.borde-top {
+  top: 0; left: 0; right: 0; height: 60px;
+  background: linear-gradient(to bottom, rgba(60,30,5,0.45) 0%, transparent 100%);
+}
+.borde-bottom {
+  bottom: 0; left: 0; right: 0; height: 60px;
+  background: linear-gradient(to top, rgba(60,30,5,0.45) 0%, transparent 100%);
+}
+.borde-left {
+  top: 0; left: 0; bottom: 0; width: 60px;
+  background: linear-gradient(to right, rgba(60,30,5,0.45) 0%, transparent 100%);
+}
+.borde-right {
+  top: 0; right: 0; bottom: 0; width: 60px;
+  background: linear-gradient(to left, rgba(60,30,5,0.45) 0%, transparent 100%);
+}
+
+/* Marco ornamental */
+#marco {
+  position: absolute;
+  inset: 18px;
+  border: 2px solid var(--borde-ornamento);
+  z-index: 4;
+  pointer-events: none;
+}
+#marco::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(122, 80, 40, 0.5);
+}
+
+/* Esquinas decorativas */
+.esquina {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  z-index: 5;
+  pointer-events: none;
+}
+.esquina svg { width: 100%; height: 100%; }
+.esquina.tl { top: 10px; left: 10px; }
+.esquina.tr { top: 10px; right: 10px; transform: scaleX(-1); }
+.esquina.bl { bottom: 10px; left: 10px; transform: scaleY(-1); }
+.esquina.br { bottom: 10px; right: 10px; transform: scale(-1); }
+
+/* Área de contenido */
+#contenido {
+  position: absolute;
+  inset: 40px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Título gótico */
+#titulo-libro {
+  font-family: 'UnifrakturMaguntia', cursive;
+  font-size: clamp(2rem, 5vw, 3.8rem);
+  color: var(--tinta);
+  text-align: center;
+  padding: 12px 20px 8px;
+  line-height: 1.1;
+  letter-spacing: 2px;
+  flex-shrink: 0;
+  text-shadow: 1px 1px 0 rgba(255,255,255,0.15);
+}
+
+/* Separador ornamental */
+#separador {
+  text-align: center;
+  font-size: 20px;
+  color: var(--borde-ornamento);
+  margin: 6px 0;
+  flex-shrink: 0;
+  letter-spacing: 8px;
+}
+
+/* Línea decorativa */
+.linea-deco {
+  height: 1px;
+  background: var(--borde-ornamento);
+  margin: 4px 40px;
+  opacity: 0.6;
+  flex-shrink: 0;
+}
+
+/* El texto bíblico */
+#texto-biblia {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 50px 30px;
+  font-size: var(--font-size);
+  line-height: 1.85;
+  color: var(--tinta);
+  text-align: justify;
+  hyphens: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--papiro-oscuro) transparent;
+}
+
+#texto-biblia::-webkit-scrollbar { width: 5px; }
+#texto-biblia::-webkit-scrollbar-thumb { background: var(--papiro-oscuro); border-radius: 3px; }
+#texto-biblia::-webkit-scrollbar-track { background: transparent; }
+
+#texto-biblia p {
+  margin-bottom: 0.8em;
+  first-letter-font-size: 200%;
+}
+
+/* Primera letra capitular */
+#texto-biblia p:first-child::first-letter {
+  font-family: 'UnifrakturMaguntia', cursive;
+  font-size: 4em;
+  float: left;
+  line-height: 0.75;
+  margin: 4px 8px 0 0;
+  color: var(--borde-ornamento);
+}
+
+/* Estado de carga */
+#cargando {
+  text-align: center;
+  font-style: italic;
+  color: var(--tinta-desvane);
+  font-size: 1.1em;
+  padding: 40px;
+}
+
+/* Puntos animados */
+.puntos::after {
+  content: '';
+  animation: puntos 1.5s infinite;
+}
+@keyframes puntos {
+  0%   { content: '.'; }
+  33%  { content: '..'; }
+  66%  { content: '...'; }
+}
+
+/* Botón flotante */
+#btn-menu {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 100;
+  width: 52px;
+  height: 52px;
+  background: var(--tinta);
+  border: 2px solid var(--papiro-oscuro);
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+  transition: transform 0.2s, background 0.2s;
+}
+#btn-menu:hover { transform: scale(1.08); background: #3d1e06; }
+#btn-menu svg { width: 22px; height: 22px; fill: var(--papiro); }
+
+/* Panel de menú */
+#panel-menu {
+  position: fixed;
+  bottom: 90px;
+  right: 28px;
+  z-index: 99;
+  background: var(--tinta);
+  border: 1px solid var(--papiro-oscuro);
+  border-radius: 4px;
+  padding: 20px;
+  width: 280px;
+  display: none;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+}
+#panel-menu.abierto { display: block; }
+
+.panel-titulo {
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--papiro-oscuro);
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(200,169,110,0.25);
+}
+
+.panel-seccion { margin-bottom: 16px; }
+
+/* Control de tamaño de letra */
+.size-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.size-btn {
+  background: none;
+  border: 1px solid var(--papiro-oscuro);
+  color: var(--papiro);
+  width: 30px;
+  height: 30px;
+  border-radius: 2px;
+  cursor: pointer;
+  font-size: 16px;
+  font-family: 'IM Fell English', serif;
+  transition: background 0.15s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.size-btn:hover { background: rgba(200,169,110,0.15); }
+#size-display {
+  flex: 1;
+  text-align: center;
+  color: var(--papiro);
+  font-family: 'IM Fell English', serif;
+  font-size: 13px;
+}
+
+/* Buscador de libros */
+#buscar-libro {
+  width: 100%;
+  background: rgba(200,169,110,0.1);
+  border: 1px solid var(--papiro-oscuro);
+  border-radius: 2px;
+  padding: 7px 10px;
+  color: var(--papiro);
+  font-family: 'IM Fell English', serif;
+  font-size: 13px;
+  outline: none;
+  margin-bottom: 8px;
+}
+#buscar-libro::placeholder { color: rgba(200,169,110,0.5); }
+#buscar-libro:focus { border-color: var(--papiro); }
+
+/* Selector de versión */
+#select-version {
+  width: 100%;
+  background: rgba(200,169,110,0.1);
+  border: 1px solid var(--papiro-oscuro);
+  border-radius: 2px;
+  padding: 7px 10px;
+  color: var(--papiro);
+  font-family: 'IM Fell English', serif;
+  font-size: 13px;
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--papiro-oscuro) 50%),
+    linear-gradient(135deg, var(--papiro-oscuro) 50%, transparent 50%);
+  background-position:
+    calc(100% - 14px) center,
+    calc(100% - 9px) center;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  padding-right: 26px;
+}
+#select-version:focus { border-color: var(--papiro); }
+#select-version option {
+  background: var(--tinta);
+  color: var(--papiro);
+}
+
+#lista-libros {
+  max-height: 200px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--papiro-oscuro) transparent;
+}
+#lista-libros::-webkit-scrollbar { width: 3px; }
+#lista-libros::-webkit-scrollbar-thumb { background: var(--papiro-oscuro); }
+
+.libro-item {
+  padding: 6px 8px;
+  color: var(--papiro);
+  font-family: 'IM Fell English', serif;
+  font-size: 13px;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: background 0.15s;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.libro-item:hover { background: rgba(200,169,110,0.18); }
+.libro-item.activo { background: rgba(200,169,110,0.25); color: var(--papiro-oscuro); }
+
+/* Separador de Testamento */
+.testamento-sep {
+  font-family: 'Cinzel', serif;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--papiro-oscuro);
+  padding: 8px 8px 4px;
+  opacity: 0.8;
+}
+
+/* Overlay para cerrar menú */
+#overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 98;
+  display: none;
+}
+#overlay.activo { display: block; }
